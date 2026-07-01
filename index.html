@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SAMxNDY · UID CANTIK & BOT GLORY</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0b0e14;
+      font-family: 'Rajdhani', 'Segoe UI', Roboto, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem 1rem;
+      color: #eef2f7;
+    }
+
+    .container {
+      max-width: 960px;
+      width: 100%;
+      background: #141a22;
+      border-radius: 2rem;
+      padding: 2rem 1.8rem 2.5rem;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 215, 0, 0.06);
+      min-height: 500px;
+      position: relative;
+    }
+
+    .page {
+      display: none;
+      animation: fade 0.25s ease;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fade {
+      0% { opacity: 0; transform: translateY(6px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== HEADER ===== */
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      border-bottom: 1px solid #2a323e;
+      padding-bottom: 1.2rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      width: 54px;
+      height: 54px;
+      border-radius: 18px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 2px solid #f7d44a;
+      box-shadow: 0 4px 0 #a07d28, 0 8px 16px rgba(0,0,0,0.4);
+    }
+
+    .logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .nama-toko {
+      font-size: 1.5rem;
+      font-weight: 700;
+      font-family: 'Orbitron', sans-serif;
+      background: linear-gradient(to right, #f5e7b0, #f7d44a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.2;
+      flex: 1;
+    }
+
+    .nama-toko small {
+      font-size: 0.7rem;
+      font-weight: 400;
+      -webkit-text-fill-color: #aab3c5;
+      background: none;
+      color: #aab3c5;
+      display: block;
+      margin-top: 2px;
+      font-family: 'Rajdhani', sans-serif;
+      letter-spacing: 1.5px;
+    }
+
+    /* ===== MENU NAV ===== */
+    .menu-nav {
+      display: flex;
+      gap: 0.8rem;
+      margin-bottom: 1.8rem;
+      flex-wrap: wrap;
+      border-bottom: 1px solid #2a323e;
+      padding-bottom: 0.8rem;
+    }
+
+    .menu-btn {
+      background: #1f2833;
+      border: none;
+      color: #cbd5e1;
+      padding: 0.6rem 1.5rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Rajdhani', sans-serif;
+      border: 1px solid transparent;
+      letter-spacing: 0.5px;
+    }
+
+    .menu-btn:hover {
+      background: #2a3442;
+      color: #fff;
+    }
+
+    .menu-btn.active {
+      background: #f7d44a;
+      color: #0b0e14;
+      border-color: #f7d44a;
+      box-shadow: 0 2px 0 #a07d28;
+    }
+
+    .menu-btn i {
+      font-size: 0.9rem;
+    }
+
+    .btn-kembali {
+      background: #2a3442;
+      border: none;
+      color: #cbd5e1;
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.15s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      border: 1px solid #3f4a5d;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-kembali:hover {
+      background: #364153;
+      color: #fff;
+    }
+
+    /* ===== BANNER CAROUSEL ===== */
+    .banner-carousel {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 2rem;
+      background: #0f161e;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+      border: 1px solid #2a323e;
+    }
+
+    .banner-wrapper {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+    }
+
+    .banner-slide {
+      min-width: 100%;
+      aspect-ratio: 16 / 5;
+      min-height: 120px;
+      flex-shrink: 0;
+    }
+
+    .banner-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .banner-indicators {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+      z-index: 5;
+    }
+
+    .banner-indicators .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.4);
+      cursor: pointer;
+      transition: 0.2s;
+      border: none;
+      padding: 0;
+    }
+
+    .banner-indicators .dot.active {
+      background: #f7d44a;
+      width: 24px;
+      border-radius: 6px;
+    }
+
+    .banner-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0,0,0,0.5);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 1.2rem;
+      transition: 0.15s;
+      z-index: 5;
+      backdrop-filter: blur(4px);
+    }
+
+    .banner-nav:hover {
+      background: rgba(247, 212, 74, 0.8);
+      color: #0b0e14;
+    }
+
+    .banner-nav.prev {
+      left: 12px;
+    }
+
+    .banner-nav.next {
+      right: 12px;
+    }
+
+    /* ===== UID LIST ===== */
+    .spam-section {
+      margin-bottom: 2.2rem;
+    }
+
+    .spam-title {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      background: #1f2833;
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      width: fit-content;
+      margin-bottom: 1.2rem;
+      border-left: 4px solid #f7d44a;
+      font-family: 'Orbitron', sans-serif;
+      letter-spacing: 0.5px;
+    }
+
+    .spam-title i {
+      color: #f7d44a;
+      font-size: 1rem;
+    }
+
+    .uid-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .uid-item {
+      background: #1e2631;
+      border-radius: 16px;
+      padding: 0.8rem 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: 0.15s;
+      border: 1px solid #2c3645;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .uid-item:hover {
+      background: #252f3d;
+      border-color: #3f4a5d;
+    }
+
+    .discount-badge {
+      position: absolute;
+      top: 0;
+      right: 0;
+      background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+      color: #fff;
+      font-size: 0.6rem;
+      font-weight: 700;
+      padding: 0.15rem 0.6rem 0.15rem 0.8rem;
+      border-radius: 0 12px 0 12px;
+      font-family: 'Orbitron', sans-serif;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .discount-badge i {
+      font-size: 0.5rem;
+    }
+
+    .uid-number {
+      font-family: 'Orbitron', 'JetBrains Mono', monospace;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      color: #e8edf5;
+    }
+
+    .uid-price {
+      font-weight: 700;
+      color: #f5e7b0;
+      background: #2a3442;
+      padding: 0.2rem 0.8rem;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    .uid-price i {
+      color: #f7d44a;
+      font-size: 0.7rem;
+    }
+
+    .btn-beli {
+      background: #f7d44a;
+      border: none;
+      color: #0b0e14;
+      font-weight: 700;
+      font-size: 0.7rem;
+      padding: 0.3rem 1rem;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: 0.15s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 0 #a07d28;
+      letter-spacing: 0.5px;
+      font-family: 'Rajdhani', sans-serif;
+    }
+
+    .btn-beli i {
+      font-size: 0.7rem;
+    }
+
+    .btn-beli:hover:not(:disabled) {
+      background: #ffe066;
+      transform: scale(1.02);
+      box-shadow: 0 4px 0 #a07d28;
+    }
+
+    .btn-beli:disabled {
+      background: #4a5366;
+      color: #8f9bb0;
+      box-shadow: none;
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+
+    .sold-badge {
+      background: #3d2c2c;
+      color: #e67a7a;
+      font-weight: 700;
+      font-size: 0.7rem;
+      padding: 0.2rem 0.7rem;
+      border-radius: 30px;
+      border: 1px solid #713838;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    /* ===== BOT GLORY GUILD ===== */
+    .bot-header {
+      text-align: center;
+      margin-bottom: 1.8rem;
+    }
+
+    .bot-header h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, #f7d44a, #ff6b6b, #f7d44a);
+      background-size: 200% 200%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 3s ease-in-out infinite;
+      letter-spacing: 2px;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .bot-header .sub {
+      color: #8fa0b9;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 3px;
+      margin-top: 0.2rem;
+    }
+
+    .bot-header .sub i {
+      color: #f7d44a;
+      margin: 0 4px;
+    }
+
+    .paket-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .paket-card {
+      background: linear-gradient(145deg, #1e2631, #161d26);
+      border-radius: 16px;
+      padding: 1.2rem 1rem;
+      text-align: center;
+      border: 1px solid #2c3645;
+      transition: 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .paket-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(247,212,74,0.05) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .paket-card:hover {
+      transform: translateY(-3px);
+      border-color: #f7d44a;
+      box-shadow: 0 8px 24px rgba(247,212,74,0.1);
+    }
+
+    .paket-card .paket-icon {
+      font-size: 1.8rem;
+      margin-bottom: 0.3rem;
+      color: #f7d44a;
+    }
+
+    .paket-card .paket-nama {
+      font-size: 0.8rem;
+      color: #aab3c5;
+      font-weight: 600;
+      letter-spacing: 1px;
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    .paket-card .paket-harga {
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: #f7d44a;
+      margin: 0.2rem 0;
+      font-family: 'Orbitron', sans-serif;
+      text-shadow: 0 0 20px rgba(247,212,74,0.2);
+    }
+
+    .paket-card .paket-poin {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #ff6b6b;
+      font-family: 'Orbitron', sans-serif;
+      letter-spacing: 1px;
+    }
+
+    .paket-card .paket-poin i {
+      color: #f7d44a;
+      margin-right: 4px;
+    }
+
+    .paket-card .paket-detail {
+      font-size: 0.75rem;
+      color: #8fa0b9;
+      margin: 0.3rem 0 0.8rem;
+      border-top: 1px dashed #2f3a4a;
+      padding-top: 0.5rem;
+    }
+
+    .paket-card .btn-beli-paket {
+      background: linear-gradient(135deg, #f7d44a, #e6b422);
+      border: none;
+      color: #0b0e14;
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 0.4rem 1.5rem;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 3px 0 #a07d28;
+      font-family: 'Rajdhani', sans-serif;
+      letter-spacing: 1px;
+    }
+
+    .paket-card .btn-beli-paket:hover {
+      transform: scale(1.03);
+      box-shadow: 0 5px 0 #a07d28;
+      background: linear-gradient(135deg, #ffe066, #f7d44a);
+    }
+
+    /* ===== HALAMAN PEMBAYARAN ===== */
+    .payment-box {
+      max-width: 480px;
+      margin: 0 auto;
+      background: #1a222d;
+      border-radius: 2rem;
+      padding: 2.2rem 2rem;
+      text-align: center;
+      border: 1px solid #2f3a4a;
+    }
+
+    .payment-box .icon-dana {
+      font-size: 4.5rem;
+      color: #1f8c4f;
+      background: #e8f5ee;
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.2rem;
+      box-shadow: 0 8px 0 #0f5a33;
+    }
+
+    .payment-box .icon-dana i {
+      font-size: 4rem;
+      color: #1a7a42;
+    }
+
+    .payment-box h2 {
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: #f5e7b0;
+      margin-bottom: 0.25rem;
+      font-family: 'Orbitron', sans-serif;
+      letter-spacing: 2px;
+    }
+
+    .payment-box .sub {
+      color: #8fa0b9;
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    .payment-box .detail-order {
+      background: #10171f;
+      padding: 0.8rem;
+      border-radius: 12px;
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+      color: #cbd5e1;
+      border: 1px dashed #3f4a5d;
+      font-weight: 600;
+    }
+
+    .payment-box .detail-order span {
+      color: #f7d44a;
+      font-weight: 700;
+    }
+
+    .no-rekening {
+      background: #0f161e;
+      padding: 1rem;
+      border-radius: 16px;
+      margin: 1.2rem 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      border: 1px solid #2f3a4a;
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #f0f3f8;
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    .no-rekening i {
+      color: #1f8c4f;
+      font-size: 1.6rem;
+    }
+
+    .no-rekening .copy-btn {
+      background: #2a3442;
+      border: none;
+      color: #cbd5e1;
+      padding: 0.2rem 0.8rem;
+      border-radius: 30px;
+      font-size: 0.7rem;
+      cursor: pointer;
+      transition: 0.15s;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+    }
+
+    .no-rekening .copy-btn:hover {
+      background: #3f4a5d;
+      color: #fff;
+    }
+
+    .btn-konfirmasi {
+      background: linear-gradient(135deg, #1f8c4f, #27a35f);
+      border: none;
+      color: #fff;
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 0.8rem 2rem;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 0 #0f5a33;
+      margin-top: 0.5rem;
+      font-family: 'Rajdhani', sans-serif;
+      letter-spacing: 1px;
+    }
+
+    .btn-konfirmasi:hover {
+      transform: scale(1.02);
+      box-shadow: 0 6px 0 #0f5a33;
+    }
+
+    .btn-konfirmasi i {
+      font-size: 1.1rem;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer-note {
+      margin-top: 2.5rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #5e6b7e;
+      border-top: 1px solid #222b36;
+      padding-top: 1.5rem;
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .footer-note i {
+      color: #f7d44a;
+      margin-right: 4px;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 1.2rem 1rem;
+      }
+      .uid-grid, .paket-grid {
+        grid-template-columns: 1fr;
+      }
+      .nama-toko {
+        font-size: 1.1rem;
+      }
+      .logo {
+        width: 44px;
+        height: 44px;
+      }
+      .payment-box {
+        padding: 1.5rem 1rem;
+      }
+      .no-rekening {
+        font-size: 1rem;
+        flex-wrap: wrap;
+      }
+      .banner-slide {
+        aspect-ratio: 16 / 6;
+        min-height: 80px;
+      }
+      .banner-nav {
+        padding: 4px 10px;
+        font-size: 0.9rem;
+      }
+      .menu-btn {
+        padding: 0.4rem 1rem;
+        font-size: 0.75rem;
+      }
+      .bot-header h3 {
+        font-size: 1.2rem;
+      }
+      .paket-card .paket-harga {
+        font-size: 1.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- ============================================================ -->
+  <!-- HEADER -->
+  <!-- ============================================================ -->
+  <div class="header">
+    <div class="logo">
+      <img src="https://files.catbox.moe/6magrg.jpg" alt="Logo SAMxNDY" onerror="this.style.display='none'; this.parentElement.innerHTML='<i class=\\'fas fa-crown\\' style=\\'font-size:2rem; color:#f7d44a;\\'></i>';" />
+    </div>
+    <div class="nama-toko">
+      SAMxNDY UID CANTIK
+      <small>✦ BOT GLORY GUILD ✦</small>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- MENU NAVIGASI -->
+  <!-- ============================================================ -->
+  <div class="menu-nav">
+    <button class="menu-btn active" data-page="pageUID" id="menuUID">
+      <i class="fas fa-gem"></i> STOK UID CANTIK
+    </button>
+    <button class="menu-btn" data-page="pageBot" id="menuBot">
+      <i class="fas fa-robot"></i> BOT GLORY GUILD
+    </button>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- HALAMAN UID CANTIK -->
+  <!-- ============================================================ -->
+  <div id="pageUID" class="page active">
+
+    <div class="banner-carousel" id="bannerCarousel">
+      <div class="banner-wrapper" id="bannerWrapper">
+        <div class="banner-slide">
+          <img src="https://files.catbox.moe/28s2yv.jpg" alt="Banner 1" loading="lazy" />
+        </div>
+        <div class="banner-slide">
+          <img src="https://files.catbox.moe/v7njqd.jpg" alt="Banner 2" loading="lazy" />
+        </div>
+      </div>
+      <button class="banner-nav prev" id="bannerPrev"><i class="fas fa-chevron-left"></i></button>
+      <button class="banner-nav next" id="bannerNext"><i class="fas fa-chevron-right"></i></button>
+      <div class="banner-indicators" id="bannerIndicators">
+        <button class="dot active" data-index="0"></button>
+        <button class="dot" data-index="1"></button>
+      </div>
+    </div>
+
+    <div id="uidApp"></div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- HALAMAN BOT GLORY GUILD -->
+  <!-- ============================================================ -->
+  <div id="pageBot" class="page">
+
+    <div class="bot-header">
+      <h3>⬡ BOT GLORY GUILD ⬡</h3>
+      <div class="sub">
+        <i class="fas fa-crown"></i> BY : SAMxNDY <i class="fas fa-crown"></i>
+      </div>
+    </div>
+
+    <div class="paket-grid" id="paketGrid">
+      <!-- Paket akan di-generate oleh JavaScript -->
+    </div>
+
+    <div style="margin-top:2rem; padding:1rem; background:#1a222d; border-radius:16px; border:1px solid #2f3a4a;">
+      <p style="color:#cbd5e1; font-size:0.9rem; text-align:center; font-weight:600; letter-spacing:0.5px;">
+        <i class="fas fa-info-circle" style="color:#f7d44a;"></i> 
+        ✦ POIN AKAN DITAMBAHKAN KE GUILD KAMU ✦<br>
+        <span style="color:#8fa0b9; font-size:0.8rem;">PASTIKAN ID GUILD BENAR</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- HALAMAN PEMBAYARAN -->
+  <!-- ============================================================ -->
+  <div id="pagePembayaran" class="page">
+    <div class="header" style="border-bottom: none; margin-bottom:1rem; padding-bottom:0;">
+      <button class="btn-kembali" id="btnKembaliDaftar">
+        <i class="fas fa-arrow-left"></i> KEMBALI
+      </button>
+    </div>
+
+    <div class="payment-box">
+      <div class="icon-dana">
+        <i class="fas fa-wallet"></i>
+      </div>
+      <h2>◈ PEMBAYARAN ◈</h2>
+      <p class="sub">TRANSFER VIA DANA</p>
+
+      <div class="detail-order">
+        <i class="fas fa-shopping-cart" style="color:#f7d44a; margin-right:6px;"></i>
+        <span id="orderType">PESANAN</span> : <span id="orderDetail">-</span>
+      </div>
+
+      <div class="no-rekening">
+        <i class="fas fa-mobile-alt"></i>
+        <span id="danaNumber">082224284527</span>
+        <button class="copy-btn" id="copyDanaBtn"><i class="fas fa-copy"></i> SALIN</button>
+      </div>
+
+      <p style="color:#8fa0b9; font-size:0.8rem; margin-bottom:0.5rem;">
+        <i class="fas fa-info-circle"></i> BAYAR KE NOMOR DANA DI ATAS
+      </p>
+
+      <button class="btn-konfirmasi" id="btnKonfirmasi">
+        <i class="fas fa-check-circle"></i> KONFIRMASI PEMBAYARAN
+      </button>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- FOOTER -->
+  <!-- ============================================================ -->
+  <div class="footer-note">
+    <span><i class="fas fa-gem"></i> UID PREMIUM</span>
+    <span><i class="fas fa-bolt"></i> HARGA TERBAIK</span>
+    <span><i class="fas fa-lock"></i> AMAN & TERPERCAYA</span>
+  </div>
+
+</div>
+
+<script>
+  (function() {
+    // ============================================================
+    // DATA UID
+    // ============================================================
+    const dataUID = [
+      { uid: "16232210000", price: "10k", spam: "0" },
+      { uid: "16234220000", price: "10k", spam: "0" },
+      { uid: "16232000001", price: "10k", spam: "0" },
+      { uid: "16232200001", price: "10k", spam: "0" },
+      { uid: "16232000003", price: "10k", spam: "0" },
+      { uid: "16232222120", price: "10k", spam: "2" },
+      { uid: "16232222278", price: "5k", spam: "2" },
+      { uid: "16232222281", price: "5k", spam: "2" },
+      { uid: "16232222252", price: "5k", spam: "2" },
+      { uid: "16232222727", price: "10k", spam: "2" },
+      { uid: "16232222722", price: "10k", spam: "2" },
+      { uid: "16232221111", price: "5k", spam: "2-1-7" },
+      { uid: "16232111177", price: "5k", spam: "2-1-7" },
+      { uid: "16232222727", price: "5k", spam: "2-1-7" },
+      { uid: "16228888800", price: "SOLD ✅", spam: "8" },
+      { uid: "16228888801", price: "10k", spam: "8" },
+      { uid: "16228888808", price: "10k", spam: "8" },
+      { uid: "16228888818", price: "10k", spam: "8" },
+      { uid: "16228888822", price: "10k", spam: "8" },
+      { uid: "16228888823", price: "5k", spam: "8" }
+    ];
+
+    // ============================================================
+    // DATA PAKET BOT GLORY
+    // ============================================================
+    const paketBot = [
+      { nama: "PAKET 5K", harga: "5K", poin: "5K POIN", detail: "+5.000 POIN GUILD", icon: "⬡" },
+      { nama: "PAKET 14K", harga: "14K", poin: "15K POIN", detail: "+15.000 POIN GUILD", icon: "✦" },
+      { nama: "PAKET 25K", harga: "25K", poin: "27K POIN", detail: "+27.000 POIN GUILD", icon: "✧" },
+      { nama: "PAKET 35K", harga: "35K", poin: "37K POIN", detail: "+37.000 POIN GUILD", icon: "◈" },
+      { nama: "PAKET 85K", harga: "85K", poin: "90K POIN", detail: "+90.000 POIN GUILD", icon: "⬟" },
+      { nama: "PAKET 120K", harga: "120K", poin: "190K POIN", detail: "+190.000 POIN GUILD", icon: "⬢" }
+    ];
+
+    // ============================================================
+    // BANNER CAROUSEL
+    // ============================================================
+    const wrapper = document.getElementById('bannerWrapper');
+    const slides = document.querySelectorAll('.banner-slide');
+    const dots = document.querySelectorAll('.dot');
+    const totalSlides = slides.length;
+    let currentSlide = 0;
+    let autoSlideInterval;
+
+    function showSlide(index) {
+      if (index < 0) index = totalSlides - 1;
+      if (index >= totalSlides) index = 0;
+      currentSlide = index;
+      wrapper.style.transform = `translateX(-${currentSlide * 100}%)`;
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === currentSlide);
+      });
+    }
+
+    function nextSlide() { showSlide(currentSlide + 1); }
+    function prevSlide() { showSlide(currentSlide - 1); }
+
+    document.getElementById('bannerPrev').addEventListener('click', function(e) {
+      e.stopPropagation();
+      prevSlide();
+      resetAutoSlide();
+    });
+
+    document.getElementById('bannerNext').addEventListener('click', function(e) {
+      e.stopPropagation();
+      nextSlide();
+      resetAutoSlide();
+    });
+
+    dots.forEach((dot, index) => {
+      dot.addEventListener('click', function(e) {
+        e.stopPropagation();
+        showSlide(index);
+        resetAutoSlide();
+      });
+    });
+
+    function startAutoSlide() {
+      autoSlideInterval = setInterval(nextSlide, 5000);
+    }
+
+    function resetAutoSlide() {
+      clearInterval(autoSlideInterval);
+      startAutoSlide();
+    }
+
+    const carousel = document.getElementById('bannerCarousel');
+    carousel.addEventListener('mouseenter', () => clearInterval(autoSlideInterval));
+    carousel.addEventListener('mouseleave', () => resetAutoSlide());
+
+    // ============================================================
+    // RENDER UID
+    // ============================================================
+    function groupBySpam(arr) {
+      const map = new Map();
+      arr.forEach(item => {
+        const key = item.spam;
+        if (!map.has(key)) map.set(key, []);
+        map.get(key).push(item);
+      });
+      return map;
+    }
+
+    function renderUID() {
+      const app = document.getElementById('uidApp');
+      if (!app) return;
+
+      const grouped = groupBySpam(dataUID);
+      const order = ['0', '2', '2-1-7', '8'];
+      let html = '';
+
+      for (const key of order) {
+        if (!grouped.has(key)) continue;
+        const items = grouped.get(key);
+
+        let label = `SPAM ☞ ${key}`;
+        if (key === '0') label = 'SPAM ☞ 0';
+        else if (key === '2') label = 'SPAM ☞ 2';
+        else if (key === '2-1-7') label = 'SPAM ☞ 2-1-7';
+        else if (key === '8') label = 'SPAM ☞ 8';
+
+        html += `<div class="spam-section">`;
+        html += `<div class="spam-title"><i class="fas fa-tag"></i> ${label.toUpperCase()}</div>`;
+        html += `<div class="uid-grid">`;
+
+        items.forEach(item => {
+          const isSold = item.price === 'SOLD ✅' || item.price.includes('SOLD');
+          const priceDisplay = isSold ? 'SOLD' : item.price;
+
+          html += `<div class="uid-item">`;
+          
+          // Tambah badge diskon 20% jika tidak SOLD
+          if (!isSold) {
+            html += `<div class="discount-badge"><i class="fas fa-ticket-alt"></i> -20%</div>`;
+          }
+          
+          html += `<span class="uid-number">${item.uid}</span>`;
+          html += `<div style="display:flex; align-items:center; gap:8px;">`;
+
+          if (isSold) {
+            html += `<span class="sold-badge"><i class="fas fa-check-circle"></i> SOLD</span>`;
+            html += `<button class="btn-beli" disabled><i class="fas fa-cart-plus"></i> BELI</button>`;
+          } else {
+            html += `<span class="uid-price"><i class="fas fa-coins"></i> ${priceDisplay}</span>`;
+            html += `<button class="btn-beli" data-uid="${item.uid}" data-price="${item.price}" data-type="UID"><i class="fas fa-cart-plus"></i> BELI</button>`;
+          }
+
+          html += `</div></div>`;
+        });
+
+        html += `</div></div>`;
+      }
+
+      app.innerHTML = html;
+
+      document.querySelectorAll('.btn-beli:not(:disabled)').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+          e.preventDefault();
+          const uid = this.getAttribute('data-uid') || 'UID';
+          const price = this.getAttribute('data-price') || 'harga';
+          const type = this.getAttribute('data-type') || 'UID';
+          bukaPembayaran(type, `${uid} (${price})`, price);
+        });
+      });
+    }
+
+    // ============================================================
+    // RENDER PAKET BOT
+    // ============================================================
+    function renderPaketBot() {
+      const grid = document.getElementById('paketGrid');
+      if (!grid) return;
+
+      let html = '';
+      paketBot.forEach(paket => {
+        html += `
+          <div class="paket-card">
+            <div class="paket-icon">${paket.icon}</div>
+            <div class="paket-nama">${paket.nama}</div>
+            <div class="paket-harga">${paket.harga}</div>
+            <div class="paket-poin"><i class="fas fa-fire"></i> ${paket.poin}</div>
+            <div class="paket-detail">${paket.detail}</div>
+            <button class="btn-beli-paket" data-paket="${paket.nama}" data-harga="${paket.harga}" data-poin="${paket.poin}">
+              <i class="fas fa-cart-plus"></i> BELI
+            </button>
+          </div>
+        `;
+      });
+
+      grid.innerHTML = html;
+
+      grid.querySelectorAll('.btn-beli-paket').forEach(btn => {
+        btn.addEventListener('click', function() {
+          const paket = this.getAttribute('data-paket');
+          const harga = this.getAttribute('data-harga');
+          const poin = this.getAttribute('data-poin');
+          bukaPembayaran('BOT GLORY', `${paket} - ${poin}`, harga);
+        });
+      });
+    }
+
+    // ============================================================
+    // NAVIGASI HALAMAN & PEMBAYARAN
+    // ============================================================
+    let currentOrderType = '';
+    let currentOrderDetail = '';
+    let currentOrderPrice = '';
+
+    function showPage(pageId) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(pageId).classList.add('active');
+    }
+
+    function bukaPembayaran(type, detail, price) {
+      currentOrderType = type;
+      currentOrderDetail = detail;
+      currentOrderPrice = price;
+
+      document.getElementById('orderType').textContent = type;
+      document.getElementById('orderDetail').textContent = detail;
+      showPage('pagePembayaran');
+    }
+
+    document.getElementById('btnKembaliDaftar').addEventListener('click', function() {
+      const activeMenu = document.querySelector('.menu-btn.active');
+      if (activeMenu) {
+        showPage(activeMenu.getAttribute('data-page'));
+      } else {
+        showPage('pageUID');
+      }
+    });
+
+    // ============================================================
+    // MENU NAVIGASI
+    // ============================================================
+    document.querySelectorAll('.menu-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.menu-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        const pageId = this.getAttribute('data-page');
+        showPage(pageId);
+      });
+    });
+
+    // ============================================================
+    // COPY NOMOR DANA
+    // ============================================================
+    document.getElementById('copyDanaBtn').addEventListener('click', function() {
+      const nomor = document.getElementById('danaNumber').textContent;
+      navigator.clipboard.writeText(nomor).then(() => {
+        const original = this.innerHTML;
+        this.innerHTML = '<i class="fas fa-check"></i> TERSALIN';
+        setTimeout(() => {
+          this.innerHTML = original;
+        }, 2000);
+      }).catch(() => {
+        alert('SALIN MANUAL: ' + nomor);
+      });
+    });
+
+    // ============================================================
+    // KONFIRMASI PEMBAYARAN → ARAH KE WA (nomor sama dengan DANA)
+    // ============================================================
+    document.getElementById('btnKonfirmasi').addEventListener('click', function() {
+      const type = currentOrderType || 'PESANAN';
+      const detail = currentOrderDetail || '-';
+      const price = currentOrderPrice || '-';
+
+      // Nomor WhatsApp sama dengan nomor DANA
+      const waNumber = '6282224284527'; // 082224284527
+
+      let pesan = '';
+      if (type === 'UID') {
+        pesan = `HALO KAK, SAYA INGIN KONFIRMASI PEMBAYARAN UNTUK PEMBELIAN UID CANTIK.%0A%0A*UID:* ${detail}%0A*HARGA:* ${price}%0A%0ATELAH SAYA TRANSFER KE DANA 082224284527. MOHON DIPROSES. TERIMA KASIH.`;
+      } else if (type === 'BOT GLORY') {
+        pesan = `HALO KAK, SAYA INGIN KONFIRMASI PEMBAYARAN UNTUK JASA NAIKIN LEVEL GUILD.%0A%0A*PAKET:* ${detail}%0A*HARGA:* ${price}%0A%0ATELAH SAYA TRANSFER KE DANA 082224284527. MOHON DIPROSES. TERIMA KASIH.`;
+      } else {
+        pesan = `HALO KAK, SAYA INGIN KONFIRMASI PEMBAYARAN.%0A%0A*PESANAN:* ${detail}%0A*HARGA:* ${price}%0A%0ATELAH SAYA TRANSFER KE DANA 082224284527. MOHON DIPROSES. TERIMA KASIH.`;
+      }
+
+      const waUrl = `https://wa.me/${waNumber}?text=${pesan}`;
+      window.open(waUrl, '_blank');
+    });
+
+    // ============================================================
+    // INISIALISASI
+    // ============================================================
+    renderUID();
+    renderPaketBot();
+    showSlide(0);
+    startAutoSlide();
+
+    document.querySelector('.menu-btn[data-page="pageUID"]').classList.add('active');
+
+  })();
+</script>
+
+</body>
+</html>
